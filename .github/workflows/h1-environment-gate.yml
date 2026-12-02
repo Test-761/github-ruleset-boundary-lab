@@ -1,0 +1,17 @@
+name: H1 environment approval gate
+on:
+  push:
+    branches:
+      - h1-environment-gate-20261202
+    paths:
+      - GATE_TRIGGER.txt
+permissions:
+  contents: read
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: h1-review-gate-20261202
+    steps:
+      - shell: bash
+        run: printf '%s\n' 'GATE_MARKER=REVIEW_APPROVED'
